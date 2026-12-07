@@ -39,7 +39,7 @@ jobs:
         run: echo "TERASLICE_CLI_VERSION=$TERASLICE_CLI_VERSION" >> $GITHUB_OUTPUT
         
   check-docker-limit-before:
-    uses: terascope/workflows/.github/workflows/check-docker-limit.yml@1a5d64fcdb79d88443f0eb9468a9bd8117cc4bea
+    uses: terascope/workflows/.github/workflows/check-docker-limit.yml@ba8af89260e3c56dbfc6b3201b8c3debfd3a8ad9
     permissions:
       contents: read
     secrets:
@@ -48,7 +48,7 @@ jobs:
 
   cache-docker-images:
     needs: check-docker-limit-before
-    uses: terascope/workflows/.github/workflows/cache-docker-images.yml@1a5d64fcdb79d88443f0eb9468a9bd8117cc4bea
+    uses: terascope/workflows/.github/workflows/cache-docker-images.yml@ba8af89260e3c56dbfc6b3201b8c3debfd3a8ad9
     permissions:
       contents: read
     secrets:
@@ -63,7 +63,7 @@ jobs:
     strategy:
       matrix:
         # NOTE: Hard Coded Node Version array, should match array in build-and-publish-asset.yml
-        node-version: [22, 24]
+        node-version: [24, 26]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -117,7 +117,7 @@ jobs:
       fail-fast: false
       matrix:
         # NOTE: Hard Coded Node Version array, should match array in build-and-publish-asset.yml
-        node-version: [22, 24]
+        node-version: [24, 26]
         test-command: [all, kafka, opensearch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -183,7 +183,7 @@ jobs:
       fail-fast: false
       matrix:
         # NOTE: Hard Coded Node Version array, should match array in build-and-publish-asset.yml
-        node-version: [22, 24]
+        node-version: [24, 26]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -257,7 +257,7 @@ jobs:
       fail-fast: false
       matrix:
         # NOTE: Hard Coded Node Version array, should match array in build-and-publish-asset.yml
-        node-version: [22, 24]
+        node-version: [24, 26]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -373,7 +373,7 @@ jobs:
   check-docker-limit-after:
     needs: [test-standard-assets, test-standard-assets-encrypted, test-e2e]
     if: always()
-    uses: terascope/workflows/.github/workflows/check-docker-limit.yml@1a5d64fcdb79d88443f0eb9468a9bd8117cc4bea
+    uses: terascope/workflows/.github/workflows/check-docker-limit.yml@ba8af89260e3c56dbfc6b3201b8c3debfd3a8ad9
     permissions:
       contents: read
     secrets:
