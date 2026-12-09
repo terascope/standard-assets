@@ -55,7 +55,7 @@
         "jest-extended": "~7.0.0",
         "node-notifier": "~12.1.0",
         "semver": "~7.8.6",
-        "terafoundation_kafka_connector": "^2.7.0",
+        "terafoundation_kafka_connector": "^2.7.1",
         "teraslice-client-js": "~2.26.2",
         "teraslice-test-harness": "~2.29.2",
         "ts-jest": "~29.4.15",

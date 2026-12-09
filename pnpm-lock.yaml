@@ -230,8 +230,8 @@ importers:
         specifier: ~7.8.6
         version: 7.8.6
       terafoundation_kafka_connector:
-        specifier: ^2.7.0
-        version: 2.7.0(supports-color@8.1.1)
+        specifier: ^2.7.1
+        version: 2.7.1(supports-color@8.1.1)
       teraslice-client-js:
         specifier: ~2.26.2
         version: 2.26.2(supports-color@8.1.1)
@@ -520,8 +520,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@confluentinc/kafka-javascript@1.11.0':
-    resolution: {integrity: sha512-DKv7bvUiT60UlBEBNYq54v8kKaRlN/zMhZFTtkjm/qXDxiUSkiEP1JQRncr2I9QEa9Tq51kuDTyVnR4ZQFzmMw==}
+  '@confluentinc/kafka-javascript@1.11.1':
+    resolution: {integrity: sha512-jx2428jbVRA4IbRdRyypyn85BLuRGE07FeCnhnGn4AlW/UM8RShCs8EtK9/nr3qbDhxv3g/5+5qgufH2ilQ0Hw==}
     engines: {node: '>=18.0.0'}
 
   '@duckdb/node-api@1.5.5-r.3':
@@ -3915,8 +3915,8 @@ packages:
   teex@1.0.1:
     resolution: {integrity: sha512-eYE6iEI62Ni1H8oIa7KlDU6uQBtqr4Eajni3wX7rpfXD8ysFx8z0+dri+KWEPWpBsxXfxu58x/0jvTVT1ekOSg==}
 
-  terafoundation_kafka_connector@2.7.0:
-    resolution: {integrity: sha512-eiF6hfy6yphxmFAZ85N0P1oH3meRyBQfdmCFSG28cCjq9dHgmiolZ1Tko8v7PtxsQ+YmSH4eHSqVy0KfdQ4Ccw==}
+  terafoundation_kafka_connector@2.7.1:
+    resolution: {integrity: sha512-VodZna3PP9e0fht+hPapufbFqDnnEQ1u1ccO9jfjGoKSGjA9YSAOpFDUq/hBmNgFqhrFsdvRBTi/Rt+aKZtGug==}
     engines: {node: '>=22.0.0', pnpm: '>=12.4.1'}
 
   teraslice-client-js@2.26.2:
@@ -4463,7 +4463,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@confluentinc/kafka-javascript@1.11.0(supports-color@8.1.1)':
+  '@confluentinc/kafka-javascript@1.11.1(supports-color@8.1.1)':
     dependencies:
       '@mapbox/node-pre-gyp': 2.0.3(supports-color@8.1.1)
       bindings: 1.5.0
@@ -8822,9 +8822,9 @@ snapshots:
       - bare-abort-controller
       - react-native-b4a
 
-  terafoundation_kafka_connector@2.7.0(supports-color@8.1.1):
+  terafoundation_kafka_connector@2.7.1(supports-color@8.1.1):
     dependencies:
-      '@confluentinc/kafka-javascript': 1.11.0(supports-color@8.1.1)
+      '@confluentinc/kafka-javascript': 1.11.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - encoding
       - supports-color
