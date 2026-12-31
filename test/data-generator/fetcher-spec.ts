@@ -1,4 +1,6 @@
 import 'jest-extended';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DataEntity } from '@terascope/core-utils';
 import { JobConfigParams, OpConfig } from '@terascope/job-components';
 import { FieldType } from '@terascope/types';
@@ -43,6 +45,27 @@ describe('data_generator fetcher', () => {
     }
 
     describe('when using a schema', () => {
+        const schemaPath = fileURLToPath(new URL('./custom-schema.ts', import.meta.url));
+
+        it.each([
+            schemaPath,
+            path.relative(process.cwd(), schemaPath),
+            fileURLToPath(new URL('./custom-schema.json', import.meta.url))
+        ])('should generate records from %s', async (filename) => {
+            const test = await makeFetcherTest({ json_schema: filename });
+            const records = await test.runSlice({ count: 2 });
+
+            expect(records).toEqual([{ greeting: 'hello' }, { greeting: 'hello' }]);
+        });
+
+        it.each([
+            'missing-schema.cjs',
+            'invalid-schema.json'
+        ])('should reject %s during initialization', async (name) => {
+            const filename = fileURLToPath(new URL(name, import.meta.url));
+            await expect(makeFetcherTest({ json_schema: filename })).rejects.toThrow(name);
+        });
+
         it('should produces generated data', async () => {
             const test = await makeFetcherTest();
             const results = await test.runSlice({ count: 1 });
