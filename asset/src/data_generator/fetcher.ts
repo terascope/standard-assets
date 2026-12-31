@@ -1,13 +1,12 @@
-import { Fetcher, Context } from '@terascope/job-components';
-import { DTConfigWithDataGenOpts, ExecutionConfig } from '@terascope/types';
+import { Fetcher } from '@terascope/job-components';
+import { DTConfigWithDataGenOpts } from '@terascope/types';
 import { makeRandomDataSet } from '@terascope/data-mate';
 import { Mocker } from 'mocker-data-generator';
 import { faker } from '@faker-js/faker';
 import Randexp from 'randexp';
 import Chance from 'chance';
-import path from 'node:path';
-import { existsSync } from 'node:fs';
-import { pDelay, TSError } from '@terascope/core-utils';
+import { pathToFileURL } from 'node:url';
+import { isSimpleObject, pDelay, TSError } from '@terascope/core-utils';
 import { DataGenerator, CounterResults } from './interfaces.js';
 import defaultSchema from './modes/data-schema.js';
 import defaultDataType from './modes/data-type.js';
@@ -17,15 +16,15 @@ const chance = new Chance();
 export default class DataGeneratorFetcher extends Fetcher<DataGenerator> {
     dataSchema: Record<string, any> | undefined;
     dataTypeConfig: DTConfigWithDataGenOpts | undefined;
-    private fetchFn: (count: number) => Promise<Record<string, any>[]>;
+    private fetchFn!: (count: number) => Promise<Record<string, any>[]>;
 
-    constructor(context: Context, opConfig: DataGenerator, exConfig: ExecutionConfig) {
-        super(context, opConfig, exConfig);
-
+    async initialize(): Promise<void> {
+        await super.initialize();
+        const { opConfig } = this;
         const mode = opConfig.mode || 'json_schema';
 
         if (mode === 'json_schema') {
-            this.dataSchema = parsedSchema(opConfig);
+            this.dataSchema = await parsedSchema(opConfig);
             this.fetchFn = this.bySchema;
         } else {
             this.dataTypeConfig = parsedDataTypeConfig(opConfig);
@@ -84,24 +83,21 @@ export default class DataGeneratorFetcher extends Fetcher<DataGenerator> {
     }
 }
 
-function parsedSchema(opConfig: DataGenerator) {
-    let dataSchema = {};
-    if (opConfig.json_schema) {
-        const firstPath = opConfig.json_schema;
-        const nextPath = path.join(process.cwd(), opConfig.json_schema);
+async function parsedSchema(opConfig: DataGenerator) {
+    if (!opConfig.json_schema) return defaultSchema(opConfig, {});
 
-        try {
-            if (existsSync(firstPath)) {
-                dataSchema = import(firstPath);
-            } else {
-                dataSchema = import(nextPath);
-            }
-            return dataSchema;
-        } catch (err) {
-            throw new TSError(err, { reason: `Could not retrieve code for: ${opConfig._op}` });
+    const url = pathToFileURL(opConfig.json_schema);
+    try {
+        const options = opConfig.json_schema.endsWith('.json')
+            ? { with: { type: 'json' } }
+            : undefined;
+        const { default: schema } = await import(url.href, options);
+        if (!isSimpleObject(schema)) {
+            throw new Error('Expected a schema object as the default export');
         }
-    } else {
-        return defaultSchema(opConfig, dataSchema);
+        return schema;
+    } catch (err) {
+        throw new TSError(err, { reason: `Could not load schema: ${opConfig.json_schema}` });
     }
 }
 
